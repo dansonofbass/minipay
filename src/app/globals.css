@@ -2041,3 +2041,64 @@ td:first-child {
 .operations-main select {
   max-width: 100%;
 }
+
+/* Three independently floating layers echo the CrediFlow favicon. */
+.landing-hero {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
+  align-items: center;
+  gap: clamp(24px, 4vw, 70px);
+}
+.landing-hero-copy { min-width: 0; }
+.landing-hero-copy h1 { font-size: clamp(3.25rem, 5.8vw, 5rem); }
+.landing-hero-art {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 32px;
+  background: radial-gradient(circle, #d4f4e5 0%, #eaf5ef 44%, transparent 74%);
+  pointer-events: none;
+}
+.landing-layers {
+  display: block;
+  width: min(100%, 290px);
+  overflow: visible;
+  stroke: #176b56;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 10px 10px #102b2b18);
+}
+.landing-layer { transform-box: fill-box; transform-origin: center; }
+.landing-layer-top { animation: crediflow-top-float 4.6s ease-in-out infinite; }
+.landing-layer-middle { animation: crediflow-middle-float 4.6s ease-in-out infinite; }
+.landing-layer-bottom { animation: crediflow-bottom-float 4.6s ease-in-out infinite; }
+@keyframes crediflow-top-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes crediflow-middle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+}
+@keyframes crediflow-bottom-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(14px); }
+}
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 60px 0 45px;
+  }
+  .landing-hero-art {
+    width: min(100%, 225px);
+    margin-inline: auto;
+  }
+  .landing-hero-copy h1 { font-size: clamp(3rem, 8vw, 4.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-layer { animation: none !important; }
+}
