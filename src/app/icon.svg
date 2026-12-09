@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CrediFlow">
+  <rect width="64" height="64" rx="15" fill="#102b2b"/>
+  <g fill="none" stroke="#8ce5b9" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 12 51 23 32 34 13 23 32 12Z"/>
+    <path d="m13 32 19 11 19-11"/>
+    <path d="m13 41 19 11 19-11"/>
+  </g>
+</svg>
