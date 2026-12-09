@@ -308,7 +308,15 @@ export async function adjustAccount(raw: unknown, actor: string) {
       where: { id: account.id },
       data: { cash: input.cash, creditLimit: input.creditLimit, status: input.status },
     });
-    await tx.$executeRaw`INSERT INTO bank."Audit" (actor,action,reference,detail) VALUES (${actor},'BANK_ACCOUNT_ADJUSTED',${account.id},${JSON.stringify({ before: { cash: account.cash.toString(), creditLimit: account.creditLimit.toString(), status: account.status }, after: { cash: input.cash.toString(), creditLimit: input.creditLimit.toString(), status: input.status } })}::jsonb)`;
+    // The detailed bank audit table is introduced by the optional Operations Center
+    // migration. Existing production installations still record every adjustment
+    // in BankOperation (including actor and reason) before that migration is applied.
+    const auditTable = await tx.$queryRaw<Array<{ audit_table: string | null }>>`
+      SELECT to_regclass('bank."Audit"')::text AS audit_table
+    `;
+    if (auditTable[0]?.audit_table) {
+      await tx.$executeRaw`INSERT INTO bank."Audit" (actor,action,reference,detail) VALUES (${actor},'BANK_ACCOUNT_ADJUSTED',${account.id},${JSON.stringify({ before: { cash: account.cash.toString(), creditLimit: account.creditLimit.toString(), status: account.status }, after: { cash: input.cash.toString(), creditLimit: input.creditLimit.toString(), status: input.status } })}::jsonb)`;
+    }
     return tx.bankOperation.create({
       data: {
         id: input.id,
