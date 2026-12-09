@@ -2077,7 +2077,7 @@ td:first-child {
 .landing-layer-bottom { animation: crediflow-bottom-float 4.6s ease-in-out infinite; }
 @keyframes crediflow-top-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+  50% { transform: translateY(-5px); }
 }
 @keyframes crediflow-middle-float {
   0%, 100% { transform: translateY(0); }
@@ -2085,7 +2085,7 @@ td:first-child {
 }
 @keyframes crediflow-bottom-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(14px); }
+  50% { transform: translateY(5px); }
 }
 @media (max-width: 900px) {
   .landing-hero {
